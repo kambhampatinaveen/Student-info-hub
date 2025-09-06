@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %}View Student{% endblock %}
+{% block content %}
+<div class="card shadow p-4">
+  <h3 class="mb-3">Student Details</h3>
+  <ul class="list-group">
+    <li class="list-group-item"><strong>ID:</strong> {{ student.id }}</li>
+    <li class="list-group-item"><strong>Name:</strong> {{ student.name }}</li>
+    <li class="list-group-item"><strong>Email:</strong> {{ student.email }}</li>
+    <li class="list-group-item"><strong>Course:</strong> {{ student.course }}</li>
+  </ul>
+  <a class="btn btn-secondary mt-3" href="{{ url_for('admin_dashboard') }}">Back</a>
+</div>
+{% endblock %}

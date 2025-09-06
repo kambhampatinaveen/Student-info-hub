@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Students</h3>
+  <a class="btn btn-success" href="{{ url_for('admin_add') }}">+ Add Student</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-sm-9 col-md-10">
+    <input class="form-control" type="text" name="q" placeholder="Search by ID, Name, Email, Course" value="{{ q }}">
+  </div>
+  <div class="col-sm-3 col-md-2">
+    <button class="btn btn-outline-primary w-100">Search</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.course }}</td>
+        <td>
+          <a class="btn btn-sm btn-primary" href="{{ url_for('admin_view', student_id=s.id) }}">View</a>
+          <a class="btn btn-sm btn-warning" href="{{ url_for('admin_edit', student_id=s.id) }}">Edit</a>
+          <form class="d-inline" method="post" action="{{ url_for('admin_delete', student_id=s.id) }}" onsubmit="return confirm('Delete this student?');">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

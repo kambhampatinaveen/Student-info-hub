@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}Add Student{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow p-4">
+      <h3 class="mb-3">Add Student</h3>
+      <form method="POST">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label">ID</label>
+            <input class="form-control" type="text" name="id" required>
+          </div>
+          <div class="col-md-8">
+            <label class="form-label">Name</label>
+            <input class="form-control" type="text" name="name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" name="email" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Course</label>
+            <input class="form-control" type="text" name="course" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Password</label>
+            <input class="form-control" type="text" name="password" required>
+          </div>
+        </div>
+        <button class="btn btn-success mt-3">Add Student</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
